@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071019" />
+  <title>EXTREME RACING CHAMPIONS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="scene" aria-label="Game balap 3D"></canvas>
+    <div class="scene-vignette"></div>
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="Kembali ke menu"><span class="brand-mark">ER<span>C</span></span><span class="brand-name">EXTREME RACING<small>CHAMPIONS</small></span></button>
+      <div class="top-meta"><span class="league-pill"><i></i> <b id="leagueName">BRONZE</b> LEAGUE</span><span class="currency"><span class="coin">◆</span><b id="cash">12,450</b></span><span class="profile">R<span>7</span></span></div>
+    </header>
+
+    <section class="screen active" id="homeScreen">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> MUSIM 01 · RESMI DIMULAI</p>
+        <h1>OWN THE<br><em>ROAD.</em></h1>
+        <p class="hero-sub">Aspal panas. Nitro penuh. Jadilah legenda di lintasan.</p>
+        <div class="hero-actions"><button class="btn primary" id="playBtn"><span>▶</span> MULAI BALAP <b>→</b></button><button class="btn ghost" id="garageBtn">GARASI <span>↗</span></button></div>
+        <div class="hero-stats"><div><b>08</b><span>PEMBALAP</span></div><i></i><div><b>03</b><span>PUTARAN</span></div><i></i><div><b id="bestTimeHome">—:——.——</b><span>BEST LAP</span></div></div>
+      </div>
+      <div class="hero-car-label"><span class="car-index">01</span><span><b id="heroCarName">VORTEX GT-R</b><small>CLASS A · JAPANESE TUNER</small></span><span class="label-line"></span><span class="class-badge">A</span></div>
+      <div class="home-bottom"><button class="feature-card" id="championshipBtn"><span class="feature-icon">♛</span><span><b>CHAMPIONSHIP</b><small>Kejar gelar musim ini</small></span><strong>→</strong></button><button class="feature-card" id="garageCard"><span class="feature-icon cyan">⚙</span><span><b>UPGRADE & TUNE</b><small>Bangun mesin impianmu</small></span><strong>→</strong></button><div class="season-card"><span>RACE PASS <b>01</b></span><div class="progress"><i></i></div><small>LEVEL 04 <b>1,240 / 2,000 XP</b></small></div></div>
+      <nav class="bottom-nav"><button class="selected"><span>⌂</span>HOME</button><button id="navRace"><span>◉</span>RACE</button><button id="navGarage"><span>⚙</span>GARAGE</button><button id="navProfile"><span>◈</span>PROFILE</button></nav>
+    </section>
+
+    <section class="screen" id="raceScreen">
+      <div class="panel race-panel"><div class="panel-heading"><div><p class="eyebrow">PILIH TANTANGAN</p><h2>RACE <em>EVENTS</em></h2></div><button class="close-btn" data-back>✕</button></div>
+        <div class="event-list" id="eventList"></div>
+        <div class="race-config"><div class="config-title">RACE SETUP <span>SESUAIKAN BALAPANMU</span></div><div class="select-grid"><label>TRACK<select id="trackSelect"><option value="city">Modern City Circuit</option><option value="neon">Neon Night Street</option><option value="coast">Coastal Highway</option><option value="desert">Desert Racing Track</option><option value="mountain">Mountain Pass</option><option value="snow">Snow Racing Circuit</option><option value="tropical">Tropical Island Track</option><option value="forest">Forest Racing Road</option><option value="airport">Airport Racing Circuit</option><option value="grandprix">Professional Grand Prix</option></select></label><label>DIFFICULTY<select id="difficulty"><option value="normal">NORMAL</option><option value="easy">EASY</option><option value="hard">HARD</option><option value="extreme">EXTREME</option></select></label><label>CONTROL<select id="controlMode"><option value="touch">TOUCH BUTTONS</option><option value="tilt">TILT SENSOR</option></select></label></div></div>
+        <button class="btn primary full" id="startRaceBtn">ENTER THE GRID <b>→</b></button>
+      </div>
+    </section>
+
+    <section class="screen" id="garageScreen">
+      <div class="panel garage-panel"><div class="panel-heading"><div><p class="eyebrow">BUILT FOR THE LIMIT</p><h2>YOUR <em>GARAGE</em></h2></div><button class="close-btn" data-back>✕</button></div>
+        <div class="garage-main"><div class="car-selector"><button id="prevCar">‹</button><div><span id="carCount">01 / 10</span><b id="garageCarName">VORTEX GT-R</b><small id="garageCarType">JAPANESE TUNER · CLASS A</small></div><button id="nextCar">›</button></div><div class="car-stats" id="carStats"></div></div>
+        <div class="garage-tabs"><button class="tab active" data-tab="upgrade">UPGRADES</button><button class="tab" data-tab="paint">PAINT & STYLE</button></div><div class="garage-content" id="garageContent"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="raceHud">
+      <div class="hud-top"><button class="pause-btn" id="pauseBtn">Ⅱ</button><div class="race-info"><span id="hudTrack">CITY CIRCUIT</span><b id="lapText">LAP 1 / 3</b></div><div class="position"><b id="positionText">1<sup>ST</sup></b><small>POSITION</small></div></div>
+      <div class="checkpoint-msg" id="checkpointMsg">CHECKPOINT <b>1 / 4</b></div>
+      <div class="race-bottom"><div class="speed-wrap"><div class="gear"><small>GEAR</small><b id="gearNum">1</b></div><div class="speed"><b id="speedNum">000</b><small>KM/H</small></div><div class="rpm"><span>RPM</span><div class="rpm-track"><i id="rpmBar"></i></div></div></div><div class="race-progress"><span>RACE PROGRESS</span><div><i id="progressBar"></i></div><b id="progressText">00%</b></div><div class="nitro-meter"><span>NITRO</span><div><i id="nitroBar"></i></div></div></div>
+      <div class="touch-controls" id="touchControls"><div class="steering"><button class="control-btn steer" data-control="left">◀</button><button class="control-btn steer" data-control="right">▶</button></div><div class="pedals"><button class="control-btn handbrake" data-control="hand">HANDBRAKE</button><button class="control-btn nitro-btn" data-control="nitro">N<small>NITRO</small></button><button class="control-btn brake" data-control="brake">BRAKE</button><button class="control-btn gas" data-control="gas"><span>▲</span> GAS</button></div><div class="accel-pad"><span>ACCEL PAD</span><div><button data-accel="1">1</button><button data-accel="2">2</button><button data-accel="3">3</button><button class="chosen" data-accel="4">4</button></div></div></div>
+      <div class="countdown" id="countdown"></div>
+      <div class="pause-overlay" id="pauseOverlay"><div class="pause-card"><p class="eyebrow">TAKE A BREATHER</p><h2>RACE <em>PAUSED</em></h2><button class="btn primary full" id="resumeBtn">RESUME RACE <b>▶</b></button><button class="btn ghost full" id="restartBtn">RESTART RACE</button><button class="btn ghost full" id="quitBtn">QUIT TO GARAGE</button></div></div>
+      <div class="result-overlay" id="resultOverlay"><div class="result-card"><span class="result-kicker">RACE COMPLETE</span><div class="result-medal">🏆</div><h2 id="resultTitle">VICTORY</h2><p id="resultSubtitle">YOU OWNED THE ROAD</p><div class="result-stats"><div><span>FINISH</span><b id="resultPosition">1ST</b></div><div><span>REWARD</span><b id="resultReward">+1,250 <i>◆</i></b></div><div><span>XP EARNED</span><b id="resultXP">+320 XP</b></div></div><button class="btn primary full" id="resultContinue">CONTINUE <b>→</b></button></div></div>
+    </section>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
